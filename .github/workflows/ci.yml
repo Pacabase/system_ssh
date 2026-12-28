@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
       - run: dart pub get
       - run: dart format --output=none --set-exit-if-changed .
       - run: dart analyze --fatal-infos
@@ -137,7 +137,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
         with:
           sdk: '3.10'
       - run: dart pub get
@@ -167,7 +167,7 @@ jobs:
         with:
           port: ${{ env.SSH_TEST_PORT }}
           password: ${{ env.SSH_TEST_PASSWORD }}
-      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
       - run: dart pub get
       - run: ssh -V
       # Git for Windows has an ssh too; the tests must run Windows' own OpenSSH.
@@ -249,7 +249,7 @@ jobs:
           Expand-Archive $zip $env:RUNNER_TEMP
           "$env:RUNNER_TEMP\OpenSSH-Win64" >> $env:GITHUB_PATH
           "SSH_UNDER_TEST=$env:RUNNER_TEMP\OpenSSH-Win64\ssh.exe" >> $env:GITHUB_ENV
-      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
       - run: dart pub get
       # Fails if the PATH still finds the runner's own ssh. In pwsh, since
       # Windows' Git Bash finds its own ssh first.
